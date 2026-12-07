@@ -113,3 +113,13 @@ members:
     firstName: "Fabio"
     institution: unipi
     url: "https://www.unipi.it/ateneo/organizzazione/persone/fabio-dario-luigi-lavista-137528/"
+
+  - surname: "Xamo"
+    firstName: "Andrea"
+    institution: sssa
+    url: "https://sites.google.com/view/andreaxamo/home"
+
+  - surname: "Pecorella"
+    firstName: "Tommaso"
+    institution: sssa
+    url: "https://www.santannapisa.it/it/tommaso-pecorella"
