@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { institutionById } from '../../lib/data';
+import { institutionById, site } from '../../lib/data';
 import { url, dateRange, today } from '../../lib/utils';
 
 export async function getStaticPaths() {
@@ -13,8 +13,40 @@ const d = event.data;
 const { Content } = await render(event);
 const inst = institutionById(d.institution, `Event "${event.id}"`);
 const isPast = (d.endDate ?? d.date) < today();
+
+// For Google: add the city and year to the title when it doesn't already say them,
+// and the type, place and date to the description.
+const year = String(d.date.getUTCFullYear());
+const city = inst?.city ?? ['Siena', 'Pisa', 'Florence', 'Lucca', 'Arezzo', 'Livorno'].find((c) => d.location.includes(c)) ?? '';
+const extra = [city && !d.title.includes(city) ? city : '', d.title.includes(year) ? '' : year].filter(Boolean).join(' ');
+// "8th EH/tune Workshop: Clashing generations" → "8th EH/tune Workshop, Siena 2018: Clashing generations"
+const colon = /Workshop: /.test(d.title) ? d.title.indexOf(': ') : -1;
+const seoTitle = !extra ? d.title
+  : colon > 0 ? `${d.title.slice(0, colon)}, ${extra}${d.title.slice(colon)}` : `${d.title}, ${extra}`;
+const where = city ? `, ${city}` : '';
+const context = `${d.cancelled ? 'Cancelled ' + d.type.toLowerCase() : d.type}${where}, ${dateRange(d.date, d.endDate)}.`;
+const seoDescription = d.summary.length + context.length < 160 ? `${d.summary} ${context}` : d.summary;
+
+const home = new URL(url('/'), Astro.site).href;
+const eventLd = {
+  '@type': 'Event',
+  name: d.title,
+  description: d.summary,
+  startDate: d.date.toISOString().slice(0, 10),
+  ...(d.endDate ? { endDate: d.endDate.toISOString().slice(0, 10) } : {}),
+  eventStatus: d.cancelled ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
+  eventAttendanceMode: d.location.toLowerCase() === 'online'
+    ? 'https://schema.org/OnlineEventAttendanceMode'
+    : 'https://schema.org/OfflineEventAttendanceMode',
+  location: d.location.toLowerCase() === 'online'
+    ? { '@type': 'VirtualLocation', url: new URL(Astro.url.pathname, Astro.site).href }
+    : { '@type': 'Place', name: d.location, address: { '@type': 'PostalAddress', streetAddress: d.location, addressLocality: city || undefined, addressRegion: 'Tuscany', addressCountry: 'IT' } },
+  image: [new URL(url(d.photo ?? '/og-image.png'), Astro.site).href],
+  organizer: { '@type': 'Organization', name: site.fullName, url: home },
+  url: new URL(Astro.url.pathname, Astro.site).href,
+};
 ---
-<BaseLayout title={d.title} description={d.summary}>
+<BaseLayout title={seoTitle} description={seoDescription} jsonLd={[eventLd]}>
   <PageHeader
     title={d.title}
     intro={d.summary}

@@ -7,11 +7,30 @@ import { url } from '../lib/utils';
 
 interface Props {
   title?: string; // page title; leave empty on the homepage
-  description?: string;
+  description?: string; // shown by Google under the title: aim for 120–160 characters
+  jsonLd?: Record<string, unknown>[]; // structured data for search engines (e.g. an event)
 }
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, jsonLd = [] } = Astro.props;
 const fullTitle = title ? `${title} | ${site.shortName}` : `${site.shortName} | ${site.fullName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = new URL(url('/'), Astro.site).href;
+
+// Structured data read by Google: who the network is (name, logo, contact) and the site's name.
+// The homepage carries the organisation and the website; other pages add their own (events).
+const organization = {
+  '@type': 'Organization',
+  '@id': `${home}#organization`,
+  name: site.fullName,
+  alternateName: site.shortName,
+  url: home,
+  logo: new URL(url('/brand/ehtune-logo-original.svg'), Astro.site).href,
+  email: site.email,
+  description: site.description,
+};
+const structured = [
+  ...(title ? [] : [{ '@type': 'WebSite', '@id': `${home}#website`, name: site.shortName, alternateName: site.fullName, url: home }, organization]),
+  ...jsonLd,
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -30,6 +49,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(url('/og-image.png'), Astro.site)} />
     <meta name="theme-color" content="#17375e" />
+    {structured.length > 0 && (
+      <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': structured })} />
+    )}
   </head>
   <body class="min-h-screen">
     <Header />

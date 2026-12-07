@@ -11,7 +11,7 @@ const past = (await getCollection('events'))
   .sort((a, b) => +b.data.date - +a.data.date);
 const years = [...new Set(past.map((e) => e.data.date.getUTCFullYear()))];
 ---
-<BaseLayout title="Past events">
+<BaseLayout title="Past events" description="Archive of EH/tune economic history workshops and events in Siena, Pisa and Florence since 2011, with programmes, photos and video recordings.">
   <PageHeader
     title="Past events"
     intro="An archive of the network's workshops and other events, with their programmes, photos and video recordings."

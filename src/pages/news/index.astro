@@ -7,7 +7,7 @@ import { url } from '../../lib/utils';
 
 const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
 ---
-<BaseLayout title="News">
+<BaseLayout title="News" description="News and announcements from EH/tune, the Tuscany University Network in Economic History.">
   <PageHeader
     title="News"
     intro="Publications, prizes, appointments and other news from across the network."

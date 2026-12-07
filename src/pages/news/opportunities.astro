@@ -13,7 +13,7 @@ const items = (await getCollection('news'))
 const open = items.filter((n) => !n.data.deadline || n.data.deadline >= now);
 const closed = items.filter((n) => n.data.deadline && n.data.deadline < now);
 ---
-<BaseLayout title="Opportunities">
+<BaseLayout title="Opportunities" description="Calls for papers, PhD and postdoc positions, grants and jobs in economic history, shared by the EH/tune network in Tuscany.">
   <PageHeader
     title="Opportunities and calls"
     intro="PhD positions, fellowships, calls for papers and grants of interest to economic historians."

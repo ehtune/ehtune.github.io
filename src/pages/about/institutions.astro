@@ -9,7 +9,7 @@ import { site, institutions } from '../../lib/data';
 const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const cities = new Set(institutions.map((i) => i.city)).size;
 ---
-<BaseLayout title="Partner institutions" description={`The universities and schools that make up the ${site.shortName} network.`}>
+<BaseLayout title="Partner institutions" description={`The partner institutions of EH/tune: the ${institutions.map((i) => i.name).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`}>
   <PageHeader
     title="Partner institutions"
     intro={`${site.shortName} links economic historians at ${words[institutions.length] ?? institutions.length} universities and schools in ${words[cities] ?? cities} Tuscan cities.`}

@@ -16,7 +16,7 @@ location: Aula 5, Piazza San Francesco 7, Siena
 institution: unisi          # optional — an id from src/data/institutions.yml
 speakers:                   # optional
   - Name Surname (University)
-summary: One or two sentences shown in the event list.
+summary: One or two sentences shown in the event list and by Google under the title (aim for 80–150 characters).
 registration: https://example.org/register   # optional link
 programme: /files/meetings/programme.pdf     # optional — upload the PDF to public/files/meetings/
 cancelled: false            # optional — true if the event did not take place

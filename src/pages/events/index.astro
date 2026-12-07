@@ -12,7 +12,7 @@ const upcoming = (await getCollection('events'))
   .filter((e) => (e.data.endDate ?? e.data.date) >= now)
   .sort((a, b) => +a.data.date - +b.data.date);
 ---
-<BaseLayout title="Upcoming events">
+<BaseLayout title="Upcoming events" description="Upcoming workshops, seminars and conferences of EH/tune, the Tuscany University Network in Economic History.">
   <PageHeader
     title="Upcoming events"
     intro="Seminars, workshops and conferences organised by the network and its member institutions. Everyone interested in economic history is welcome."

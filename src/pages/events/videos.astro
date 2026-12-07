@@ -10,7 +10,7 @@ const withVideos = (await getCollection('events'))
   .filter((e) => e.data.videos.length > 0)
   .sort((a, b) => +b.data.date - +a.data.date);
 ---
-<BaseLayout title="Videos" description="Video recordings of the network's workshops and events.">
+<BaseLayout title="Videos" description="Video recordings of EH/tune economic history workshops and events in Siena and Pisa, session by session, on YouTube.">
   <PageHeader
     title="Videos"
     intro="Recordings of past workshops and events, session by session. The videos open on YouTube."

@@ -75,6 +75,10 @@ automatically the day after it ends. To attach the programme, upload the PDF to 
 (*Add file → Upload files*) and add `programme: /files/meetings/the-file-name.pdf`. For an event that did
 not take place, add `cancelled: true` (and, if you like, `cancelledReason: due to the COVID-19 pandemic`).
 
+**How Google shows an event.** The page title in Google is the event's `title` with the city and
+year added (e.g. *8th EH/tune Workshop, Siena 2018: Clashing generations…*); the text under it is the
+`summary` plus type, place and date. Keep the summary to one or two sentences (80–150 characters).
+
 **Videos and photos.** For recordings, add one line pair per session; the event then also appears on the
 *Videos* page:
 
